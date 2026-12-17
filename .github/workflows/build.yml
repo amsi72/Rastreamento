@@ -26,6 +26,14 @@ jobs:
           yes | "$SDK_MANAGER" --licenses > /dev/null
           "$SDK_MANAGER" "platforms;android-36" "build-tools;36.0.0" "platform-tools"
 
+      - name: Ensure Gradle Wrapper JAR
+        run: |
+          if ! jar tf gradle/wrapper/gradle-wrapper.jar >/dev/null 2>&1; then
+            mkdir -p gradle/wrapper
+            curl -fsSL "https://github.com/gradle/gradle/raw/v8.10.2/gradle/wrapper/gradle-wrapper.jar" -o gradle/wrapper/gradle-wrapper.jar
+            jar tf gradle/wrapper/gradle-wrapper.jar >/dev/null
+          fi
+
       - name: Make gradlew executable
         run: chmod +x gradlew
 
