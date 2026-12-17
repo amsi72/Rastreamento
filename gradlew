@@ -4,7 +4,7 @@
 # Licensed under the Apache License, Version 2.0
 #
 APP_HOME=$( cd -P "${0%/*}" > /dev/null 2>&1 && pwd -P ) || exit
-DEFAULT_JVM_OPTS='"-Xmx64m" "-Xms64m"'
+DEFAULT_JVM_OPTS="-Xmx64m -Xms64m"
 JAVACMD=java
 if [ -n "$JAVA_HOME" ] && [ -x "$JAVA_HOME/bin/java" ]; then
     JAVACMD="$JAVA_HOME/bin/java"
