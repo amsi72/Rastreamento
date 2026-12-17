@@ -20,6 +20,10 @@ fun getSecret(key: String): String {
     return localProps.getProperty(key) ?: ""
 }
 
+val resolvedVersionCode = getSecret("APP_VERSION_CODE").toIntOrNull()
+    ?: ((System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 0) + 2)
+val resolvedVersionName = getSecret("APP_VERSION_NAME").ifBlank { "1.$resolvedVersionCode" }
+
 android {
     namespace = "com.rastreamento"
     compileSdk = 36
@@ -28,13 +32,36 @@ android {
         applicationId = "com.rastreamento"
         minSdk = 28
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = resolvedVersionCode
+        versionName = resolvedVersionName
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         buildConfigField("String", "ML_ACCESS_TOKEN", "\"${getSecret("ML_ACCESS_TOKEN")}\"")
         buildConfigField("String", "ML_CLIENT_ID", "\"${getSecret("ML_CLIENT_ID")}\"")
+    }
+
+    signingConfigs {
+        getByName("debug") {
+            val customStorePath = getSecret("SIGNING_STORE_FILE")
+            val resolvedStoreFile = if (customStorePath.isNotBlank()) {
+                file(customStorePath)
+            } else {
+                file("signing/rastreamento-debug.jks")
+            }
+            if (resolvedStoreFile.exists()) {
+                storeFile = resolvedStoreFile
+                storePassword = getSecret("SIGNING_STORE_PASSWORD").ifBlank { "rastreamento_debug" }
+                keyAlias = getSecret("SIGNING_KEY_ALIAS").ifBlank { "rastreamento" }
+                keyPassword = getSecret("SIGNING_KEY_PASSWORD").ifBlank { "rastreamento_debug" }
+            }
+        }
+    }
+
+    buildTypes {
+        getByName("debug") {
+            signingConfig = signingConfigs.getByName("debug")
+        }
     }
 
     buildFeatures {
