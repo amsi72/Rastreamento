@@ -1,0 +1,18 @@
+app/src/main/java/app/rmayrink/rastreamento/
+├── MainActivity.kt
+├── data/
+│   ├── local/AppDatabase.kt
+│   ├── local/EncomendaDao.kt
+│   ├── local/EncomendaEntity.kt
+│   ├── remote/CorreiosApi.kt
+│   └── repository/EncomendaRepository.kt
+├── domain/
+│   ├── Encomenda.kt
+│   ├── EventoRastreio.kt
+│   └── Transportadora.kt
+└── ui/
+    ├── home/HomeScreen.kt
+    ├── home/HomeViewModel.kt
+    ├── details/DetailsScreen.kt
+    ├── add/AddScreen.kt
+    └── theme/Theme.kt

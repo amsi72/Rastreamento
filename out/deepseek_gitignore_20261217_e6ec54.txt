@@ -1,0 +1,23 @@
+# Artefatos de engenharia reversa
+source/
+output_zstd/
+output/
+*.so
+*.py
+*.cr
+*.exe
+*.apk
+*.aab
+*.apks
+*.zip
+
+# Build
+build/
+.gradle/
+local.properties
+*.iml
+.idea/
+
+# Sistema
+.DS_Store
+Thumbs.db
